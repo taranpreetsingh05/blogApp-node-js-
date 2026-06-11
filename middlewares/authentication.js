@@ -10,6 +10,7 @@ function checkForAuthenticationCookie(cookieName){
         try {
         const userPayload=validateToken(tokenCookieValue);
         req.user=userPayload;
+        res.locals.user = userPayload;
         return next();
         } catch (error) {
         return next();

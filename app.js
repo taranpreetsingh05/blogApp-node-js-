@@ -14,8 +14,13 @@ const cookieParser=require("cookie-parser");
 const { checkForAuthenticationCookie } = require("./middlewares/authentication");
 const Blog=require("./models/blog");
 
-mongoose.connect(process.env.MONGO_URL).then(()=>{
-    console.log('mongodb connected');
+mongoose.connect(process.env.MONGO_URL)
+.then(() => {
+    console.log("mongodb connected");
+})
+.catch((err) => {
+    console.error("MongoDB Error:");
+    console.error(err);
 });
 
 app.use(express.urlencoded({extended:false}));
